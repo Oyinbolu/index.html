@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Scribacious AI – ENG 102 Writing Coach</title>
+<title>Scribacious AI • ENG 102 Writing Coach</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -17,139 +18,158 @@ box-sizing:border-box;
 }
 
 body{
-background:#02024d;
+background:
+radial-gradient(circle at top left,#1b0fd8 0%,transparent 28%),
+radial-gradient(circle at bottom right,#11007d 0%,transparent 25%),
+linear-gradient(135deg,#02024d,#000428);
 font-family:'Inter',sans-serif;
 color:white;
-padding:20px;
 min-height:100vh;
+padding:20px;
+overflow-x:hidden;
 }
 
 .container{
-max-width:900px;
+max-width:1000px;
 margin:auto;
 }
 
 .header{
 text-align:center;
-margin-bottom:30px;
+margin-bottom:35px;
+}
+
+.logo{
+width:100px;
+height:100px;
+border-radius:50%;
+background:linear-gradient(135deg,#ffe082,#d4a017);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:3rem;
+margin:auto;
+box-shadow:0 0 35px rgba(255,215,0,0.35);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.06);
+}
+
+100%{
+transform:scale(1);
+}
+
 }
 
 .header h1{
 font-family:'Playfair Display',serif;
 font-size:3rem;
-color:#f7c948;
-margin-bottom:10px;
+margin-top:20px;
+color:#ffd54f;
 }
 
 .header p{
+margin-top:12px;
+line-height:1.8;
 color:#ddd;
-font-size:1.05rem;
-line-height:1.6;
+font-size:1.04rem;
 }
 
 .badge{
 display:inline-block;
-background:rgba(255,215,0,0.12);
-border:1px solid rgba(255,215,0,0.35);
-padding:8px 16px;
+margin-top:16px;
+padding:10px 18px;
 border-radius:30px;
-margin-top:15px;
-color:#f7c948;
+background:rgba(255,215,0,0.1);
+border:1px solid rgba(255,215,0,0.25);
+color:#ffd54f;
 font-size:0.9rem;
 }
 
 .card{
 background:rgba(255,255,255,0.06);
 border:1px solid rgba(255,255,255,0.08);
-border-radius:18px;
-padding:22px;
-margin-bottom:20px;
+padding:24px;
+border-radius:22px;
+margin-bottom:22px;
 backdrop-filter:blur(10px);
 }
 
 .label{
 margin-bottom:12px;
 font-weight:600;
-color:#f7c948;
+color:#ffd54f;
+font-size:1rem;
 }
 
 select,
 textarea,
 input{
 width:100%;
+padding:16px;
 border:none;
 outline:none;
-border-radius:14px;
-padding:16px;
+border-radius:16px;
 font-size:1rem;
 font-family:inherit;
 }
 
-select{
-margin-bottom:15px;
-background:white;
-}
-
 textarea{
-min-height:260px;
+min-height:280px;
 resize:vertical;
 line-height:1.8;
 }
 
-input{
-margin-top:15px;
+.stats{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:14px;
+font-size:0.92rem;
+color:#f5d87f;
 }
 
 button{
 border:none;
 cursor:pointer;
-padding:16px 22px;
-border-radius:14px;
+transition:0.3s;
 font-weight:700;
 font-size:1rem;
-transition:0.3s;
+border-radius:16px;
+padding:17px;
 }
 
-.primary-btn{
-background:#f7c948;
-color:#02024d;
+.main-btn{
 width:100%;
+background:linear-gradient(135deg,#ffe082,#d4a017);
+color:#02024d;
+margin-top:18px;
 }
 
-.primary-btn:hover{
+.main-btn:hover{
 transform:translateY(-2px);
 }
 
-.secondary-btn{
-background:white;
-color:#02024d;
-margin-top:12px;
-width:100%;
-}
-
-.output{
-background:white;
-color:#111;
-padding:24px;
-border-radius:18px;
-margin-top:25px;
-line-height:1.9;
-white-space:pre-wrap;
-display:none;
-}
-
 .loading{
+display:none;
 text-align:center;
 padding:30px;
-display:none;
 }
 
 .spinner{
-width:50px;
-height:50px;
-border:5px solid rgba(255,255,255,0.2);
-border-top:5px solid #f7c948;
+width:60px;
+height:60px;
 border-radius:50%;
+border:5px solid rgba(255,255,255,0.15);
+border-top:5px solid #ffd54f;
 margin:auto;
 animation:spin 1s linear infinite;
 }
@@ -161,21 +181,83 @@ transform:rotate(360deg);
 }
 
 .loading p{
-margin-top:15px;
-color:#f7c948;
+margin-top:18px;
+color:#ffd54f;
+font-style:italic;
 }
 
-.footer-note{
-margin-top:25px;
+.chat-area{
+margin-top:30px;
+}
+
+.message{
+padding:24px;
+border-radius:20px;
+margin-bottom:18px;
+line-height:1.9;
+white-space:pre-wrap;
+animation:fade .35s ease;
+}
+
+.user{
+background:white;
+color:#111;
+margin-left:60px;
+}
+
+.ai{
+background:#fff8e1;
+color:#111;
+margin-right:60px;
+border-left:6px solid #d4a017;
+}
+
+.message-title{
+font-weight:700;
+margin-bottom:12px;
+font-size:1rem;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.follow-card{
+margin-top:20px;
+}
+
+.follow-btn{
+width:100%;
+background:white;
+color:#02024d;
+margin-top:12px;
+}
+
+.follow-btn:hover{
+background:#f3f3f3;
+}
+
+.footer{
 text-align:center;
-font-size:0.9rem;
-color:#bbb;
-line-height:1.7;
+margin-top:35px;
+line-height:1.8;
+font-size:0.92rem;
+color:#ccc;
 }
 
 .typing{
-border-right:2px solid #222;
-animation:blink 0.8s infinite;
+border-right:2px solid #333;
+animation:blink .8s infinite;
 }
 
 @keyframes blink{
@@ -184,32 +266,60 @@ border-color:transparent;
 }
 }
 
+@media(max-width:768px){
+
+.header h1{
+font-size:2.2rem;
+}
+
+.user{
+margin-left:0;
+}
+
+.ai{
+margin-right:0;
+}
+
+}
+
 </style>
+
 </head>
+
 <body>
 
 <div class="container">
 
 <div class="header">
-<h1>✍️ Scribacious AI</h1>
+
+<div class="logo">
+✍️
+</div>
+
+<h1>
+Scribacious AI
+</h1>
 
 <p>
-An intelligent ENG 102 Writing Coach designed to help university students improve
-their composition writing, grammar, coherence, expression, and examination performance.
+An intelligent ENG 102 writing coach designed to help tertiary students improve
+their composition skills, grammar, organisation, coherence, expression, and
+overall examination performance through personalised AI feedback.
 </p>
 
 <div class="badge">
-🎓 Designed for ENG 102 Students
+🎓 Interactive ENG 102 Composition Assistant
 </div>
+
 </div>
 
 <div class="card">
 
 <div class="label">
-📌 Select Composition Type
+📌 Composition Type
 </div>
 
-<select id="type">
+<select id="essayType">
+
 <option>Argumentative Essay</option>
 <option>Narrative Essay</option>
 <option>Descriptive Essay</option>
@@ -220,94 +330,148 @@ their composition writing, grammar, coherence, expression, and examination perfo
 <option>Report Writing</option>
 <option>Email Writing</option>
 <option>General Composition</option>
+
 </select>
 
-<div class="label">
-📝 Paste Your Composition
+<div class="label" style="margin-top:20px;">
+📝 Enter Your Composition
 </div>
 
 <textarea
-id="essay"
-placeholder="Write or paste your composition here..."
+id="essayInput"
+placeholder="Paste or write your ENG 102 composition here..."
+oninput="updateStats()"
 ></textarea>
 
-<button class="primary-btn" onclick="analyseEssay()">
+<div class="stats">
+
+<div>
+Words:
+<strong id="wordCount">0</strong>
+</div>
+
+<div>
+Sentences:
+<strong id="sentenceCount">0</strong>
+</div>
+
+<div>
+Paragraphs:
+<strong id="paragraphCount">0</strong>
+</div>
+
+</div>
+
+<button class="main-btn" onclick="analyseEssay()">
 🔍 Analyse Composition
 </button>
 
 </div>
 
 <div class="loading" id="loadingBox">
+
 <div class="spinner"></div>
-<p>Scribacious AI is carefully reading your composition...</p>
+
+<p>
+Scribacious AI is carefully reading your composition...
+</p>
+
 </div>
 
-<div class="output" id="output"></div>
+<div class="chat-area" id="chatArea"></div>
 
-<div class="card">
+<div class="card follow-card">
 
 <div class="label">
-💬 Ask Follow-up Question
+💬 Ask a Follow-up Question
 </div>
 
 <input
 type="text"
-id="followup"
+id="followupInput"
 placeholder="e.g. Rewrite my introduction / Explain my grammar mistakes..."
 >
 
-<button class="secondary-btn" onclick="askFollowup()">
+<button class="follow-btn" onclick="askFollowup()">
 Send Follow-up
 </button>
 
 </div>
 
-<div class="footer-note">
-Scribacious AI provides educational writing guidance for ENG 102 students using AI-assisted analysis and interactive feedback.
+<div class="footer">
+Scribacious AI uses advanced AI-assisted writing analysis to help ENG 102 students
+become more confident and effective writers.
 </div>
 
 </div>
 
 <script>
 
-const API_KEY = "AIzaSyAPv5f9dZFnA3Pop6J-bQlsaIcwqVYco7c";
+const OPENROUTER_API_KEY = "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";
 
-let currentEssay = "";
+let savedEssay = "";
+
+function updateStats(){
+
+const text =
+document.getElementById("essayInput").value;
+
+const words =
+text.match(/\b(\w+)\b/g) || [];
+
+const sentences =
+text.match(/[^.!?]+[.!?]+/g) || [];
+
+const paragraphs =
+text.split(/\n\s*\n/).filter(Boolean);
+
+document.getElementById("wordCount").innerText =
+words.length;
+
+document.getElementById("sentenceCount").innerText =
+sentences.length;
+
+document.getElementById("paragraphCount").innerText =
+paragraphs.length;
+
+}
 
 async function analyseEssay(){
 
 const essay =
-document.getElementById("essay").value.trim();
+document.getElementById("essayInput").value.trim();
 
 const type =
-document.getElementById("type").value;
+document.getElementById("essayType").value;
 
 if(!essay){
 
 alert("Please enter your composition.");
 
 return;
+
 }
 
-currentEssay = essay;
+savedEssay = essay;
 
-document.getElementById("loadingBox").style.display = "block";
-document.getElementById("output").style.display = "none";
+document.getElementById("loadingBox").style.display =
+"block";
 
 const prompt = `
+
 You are Scribacious AI,
-an advanced ENG 102 writing lecturer and composition coach.
+an advanced ENG 102 university writing coach.
 
-Analyse this student's composition thoroughly and intelligently.
+Carefully analyse the student's composition.
 
-Your feedback MUST:
-- directly reference the student's actual writing
-- sound natural and human
+Your response MUST:
+- sound intelligent and conversational
+- directly reference things written in the composition
 - avoid generic comments
-- explain grammar and expression issues clearly
-- help the student improve practically
+- explain issues clearly
+- guide the student practically
 
-Use these headings:
+Analyse using these headings:
 
 1. Overall Impression
 2. Strengths
@@ -318,60 +482,89 @@ Use these headings:
 7. Introduction Review
 8. Conclusion Review
 9. Lecturer's Advice
-10. Estimated ENG 102 Score Over 100
+10. Estimated ENG 102 Score /100
 
 Composition Type:
 ${type}
 
 Student Composition:
 ${essay}
+
 `;
 
 try{
 
 const response = await fetch(
-`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`,
+
+"https://openrouter.ai/api/v1/chat/completions",
+
 {
 method:"POST",
 
 headers:{
-"Content-Type":"application/json"
+
+"Authorization":
+"Bearer " + OPENROUTER_API_KEY,
+
+"Content-Type":
+"application/json",
+
+"HTTP-Referer":
+window.location.href,
+
+"X-Title":
+"Scribacious AI"
+
 },
 
 body:JSON.stringify({
-contents:[
+
+model:
+"deepseek/deepseek-chat:free",
+
+messages:[
 {
-parts:[
-{
-text:prompt
+role:"user",
+content:prompt
 }
 ]
-}
-]
+
 })
+
 }
+
 );
 
-const data = await response.json();
+const data =
+await response.json();
 
-document.getElementById("loadingBox").style.display = "none";
-document.getElementById("output").style.display = "block";
+document.getElementById("loadingBox").style.display =
+"none";
 
-const reply =
-data.candidates?.[0]?.content?.parts?.[0]?.text
+const aiReply =
+data.choices?.[0]?.message?.content
 ||
 "Unable to generate feedback.";
 
-typeWriter(reply);
+addMessage(
+"🤖 Scribacious AI Feedback",
+aiReply,
+"ai"
+);
 
 }
 catch(error){
 
-document.getElementById("loadingBox").style.display = "none";
-document.getElementById("output").style.display = "block";
+document.getElementById("loadingBox").style.display =
+"none";
 
-document.getElementById("output").innerHTML =
-"❌ Connection Error. Please check your API key or internet connection.";
+addMessage(
+"⚠️ Error",
+"Connection Error. Please check your internet or API key.",
+"ai"
+);
+
+console.log(error);
 
 }
 
@@ -380,106 +573,173 @@ document.getElementById("output").innerHTML =
 async function askFollowup(){
 
 const question =
-document.getElementById("followup").value.trim();
+document.getElementById("followupInput")
+.value
+.trim();
 
 if(!question){
 
-alert("Enter a follow-up question.");
+alert("Please enter a follow-up question.");
 
 return;
+
 }
 
-document.getElementById("loadingBox").style.display = "block";
+document.getElementById("followupInput").value = "";
+
+addMessage(
+"💬 Your Question",
+question,
+"user"
+);
+
+document.getElementById("loadingBox").style.display =
+"block";
 
 const prompt = `
+
 You are Scribacious AI.
 
 The student previously submitted this composition:
 
-${currentEssay}
+${savedEssay}
 
 Now answer this follow-up question intelligently:
 
 ${question}
 
-Be natural, educational, detailed, and helpful.
+Respond naturally,
+educationally,
+and specifically.
+
 `;
 
 try{
 
 const response = await fetch(
-`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`,
+
+"https://openrouter.ai/api/v1/chat/completions",
+
 {
 method:"POST",
 
 headers:{
-"Content-Type":"application/json"
+
+"Authorization":
+"Bearer " + OPENROUTER_API_KEY,
+
+"Content-Type":
+"application/json",
+
+"HTTP-Referer":
+window.location.href,
+
+"X-Title":
+"Scribacious AI"
+
 },
 
 body:JSON.stringify({
-contents:[
+
+model:
+"deepseek/deepseek-chat:free",
+
+messages:[
 {
-parts:[
-{
-text:prompt
+role:"user",
+content:prompt
 }
 ]
-}
-]
+
 })
+
 }
+
 );
 
-const data = await response.json();
+const data =
+await response.json();
 
-document.getElementById("loadingBox").style.display = "none";
+document.getElementById("loadingBox").style.display =
+"none";
 
-const reply =
-data.candidates?.[0]?.content?.parts?.[0]?.text
+const aiReply =
+data.choices?.[0]?.message?.content
 ||
 "Unable to generate response.";
 
-typeWriter(reply);
+addMessage(
+"🤖 Scribacious AI",
+aiReply,
+"ai"
+);
 
 }
 catch(error){
 
-document.getElementById("loadingBox").style.display = "none";
+document.getElementById("loadingBox").style.display =
+"none";
 
-document.getElementById("output").innerHTML =
-"❌ Connection Error.";
+addMessage(
+"⚠️ Error",
+"Connection Error.",
+"ai"
+);
+
+console.log(error);
 
 }
 
 }
 
-function typeWriter(text){
+function addMessage(title,text,type){
 
-const output =
-document.getElementById("output");
+const chatArea =
+document.getElementById("chatArea");
 
-output.innerHTML = "";
-output.style.display = "block";
+const div =
+document.createElement("div");
+
+div.className =
+"message " + type;
+
+div.innerHTML =
+`
+<div class="message-title">
+${title}
+</div>
+
+<div class="typing"></div>
+`;
+
+chatArea.appendChild(div);
+
+const typingDiv =
+div.querySelector(".typing");
 
 let i = 0;
 
-const speed = 12;
-
-function typing(){
+function typeWriter(){
 
 if(i < text.length){
 
-output.innerHTML += text.charAt(i);
+typingDiv.innerHTML +=
+text.charAt(i);
 
 i++;
 
-setTimeout(typing,speed);
+setTimeout(typeWriter,8);
+
+}
+else{
+
+typingDiv.classList.remove("typing");
 
 }
 
 }
 
-typing();
+typeWriter();
 
 }
 
